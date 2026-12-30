@@ -1,8 +1,8 @@
 # Script Discovery
 
-Drop executable discovery scripts into this folder and IRIS will run them during initialization.
+Drop executable discovery scripts into this folder and SCOUT will run them during initialization.
 
-This is for operators who have CLI-only access to their network and already have working automation scripts — netmiko, Napalm, Nornir, paramiko, or raw SSH wrappers. Instead of rewriting that tooling as an MCP, point IRIS at the scripts you already trust.
+This is for operators who have CLI-only access to their network and already have working automation scripts — netmiko, Napalm, Nornir, paramiko, or raw SSH wrappers. Instead of rewriting that tooling as an MCP, point SCOUT at the scripts you already trust.
 
 ## What belongs here
 
@@ -12,11 +12,11 @@ Executable scripts that query the network and output what they find:
 - Bash scripts that wrap SSH or vendor CLI tools
 - Anything else executable that reads network state and prints the result
 
-IRIS runs whatever it finds here during initialization. The operator is responsible for what goes in this folder — IRIS does not write, modify, or generate scripts.
+SCOUT runs whatever it finds here during initialization. The operator is responsible for what goes in this folder — SCOUT does not write, modify, or generate scripts.
 
 ## The output contract
 
-Scripts must print structured output to stdout so IRIS can parse the results. JSON is preferred. The expected shape:
+Scripts must print structured output to stdout so SCOUT can parse the results. JSON is preferred. The expected shape:
 
 ```json
 {
@@ -50,25 +50,22 @@ Scripts must print structured output to stdout so IRIS can parse the results. JS
 }
 ```
 
-Any field can be empty or omitted. Partial output is better than no output. IRIS merges what it gets from each script with findings from other discovery sources.
+Any field can be empty or omitted. Partial output is better than no output. SCOUT merges what it gets from each script with findings from other discovery sources.
 
-If a script cannot produce JSON, plain text describing what it found is acceptable as a fallback. IRIS will parse it as best it can and flag anything ambiguous.
+If a script cannot produce JSON, plain text describing what it found is acceptable as a fallback. SCOUT will parse it as best it can and flag anything ambiguous.
 
 ## Credentials
 
-Credentials come from environment variables. Never hardcode credentials in scripts. Never log credentials in script output. Never include credentials in the JSON returned to IRIS.
-
-Common pattern:
+Credentials come from the team's vault (Devolutions Server), fetched by the script itself at run time with the shared helper in `automation/lib/scout_creds.py`. Never hardcode credentials in scripts, never put them in environment variables or `.env` files, never log them, and never include them in the JSON returned to SCOUT.
 
 ```python
-import os
-username = os.environ["NET_USERNAME"]
-password = os.environ["NET_PASSWORD"]
+from scout_creds import get_credential
+username, password = get_credential("scout-device-ro")
 ```
 
-The operator is responsible for setting these environment variables in their shell before running IRIS. Typically in `~/.zshrc`, `~/.bashrc`, or a `.env` file sourced at session start.
+Scripts run as the separate `scoutcred` user through `sudo`, so the agent itself can never read the vault configuration (see `deploy/host-setup.md`).
 
-If a required environment variable is missing, the script should exit with a clear error message. IRIS will surface the error to the operator rather than trying to proceed with incomplete credentials.
+If a credential cannot be fetched, the script should exit with a clear error message that names the entry, never the value. SCOUT will surface the error to the operator.
 
 ## What scripts should not do
 
@@ -80,7 +77,7 @@ These scripts are for discovery only. They must be read-only.
 - No interface shutdowns
 - Nothing that modifies device state
 
-If a script in this folder makes changes, the operator put it there intentionally. IRIS will not stop it, but this is not the pattern this folder is designed for. Changes should happen during the normal ticket workflow with engineer approval — not during discovery.
+If a script in this folder makes changes, the operator put it there intentionally. SCOUT will not stop it, but this is not the pattern this folder is designed for. Changes should happen during the normal ticket workflow with engineer approval — not during discovery.
 
 ## Naming conventions
 
@@ -90,11 +87,11 @@ Name scripts descriptively:
 - `pull-bgp-neighbors.sh`
 - `napalm-inventory.py`
 
-IRIS runs every executable file in this folder. Non-executable files are ignored, so keep helper modules or config files separate or make them non-executable with `chmod -x`.
+SCOUT runs every executable file in this folder. Non-executable files are ignored, so keep helper modules or config files separate or make them non-executable with `chmod -x`.
 
 ## Execution order
 
-IRIS runs scripts in alphabetical order. If order matters — for example, one script depends on output from another — prefix filenames with numbers:
+SCOUT runs scripts in alphabetical order. If order matters — for example, one script depends on output from another — prefix filenames with numbers:
 
 - `01-discover-devices.py`
 - `02-discover-topology.py`

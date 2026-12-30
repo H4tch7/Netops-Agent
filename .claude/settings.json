@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.mcp.json)",
+      "Read(./**/.env)",
+      "Read(./**/dvls.json)",
+      "Read(~/.ssh/**)",
+      "Bash(env*)",
+      "Bash(printenv*)",
+      "Bash(pip *)",
+      "Bash(apt *)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

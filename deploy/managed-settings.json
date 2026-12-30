@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(sudo -n -u scoutcred /opt/scout/automation/scripts/run_show.py *)",
+      "Read(/opt/scout/**)",
+      "Read(/var/lib/scout/testbed.yaml)",
+      "Edit(/opt/scout/environment/artifacts.md)",
+      "Edit(/opt/scout/automation/artifacts.md)",
+      "mcp__logicmonitor__*",
+      "mcp__kentik__*"
+    ],
+    "deny": [
+      "Read(//etc/scout/**)",
+      "Read(~/.ssh/**)",
+      "Read(//**/.env)",
+      "Read(//**/.mcp.json)",
+      "Read(//**/dvls.json)",
+      "Edit(/opt/scout/automation/scripts/**)",
+      "Edit(/opt/scout/automation/lib/**)",
+      "Edit(/opt/scout/automation/bin/**)",
+      "Edit(/opt/scout/deploy/**)",
+      "Edit(/opt/scout/.claude/**)",
+      "Bash(sudo -n -u scoutcred /opt/scout/automation/bin/*)",
+      "Bash(env*)",
+      "Bash(printenv*)",
+      "Bash(pip *)",
+      "Bash(apt *)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "allowManagedPermissionRulesOnly": true,
+  "allowManagedHooksOnly": true,
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [
+    { "serverName": "logicmonitor" },
+    { "serverName": "kentik" }
+  ],
+  "env": {
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "cleanupPeriodDays": 7
+}

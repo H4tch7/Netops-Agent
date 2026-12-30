@@ -1,0 +1,7 @@
+{
+  "url": "https://YOUR-DEVOLUTIONS-SERVER",
+  "app_key": "APPLICATION-IDENTITY-ID",
+  "app_secret": "APPLICATION-IDENTITY-SECRET",
+  "vault_id": "SCOUT-VAULT-ID",
+  "ca_bundle": "/etc/ssl/certs/ca-certificates.crt"
+}
