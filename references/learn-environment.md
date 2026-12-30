@@ -1,6 +1,6 @@
-# IRIS Discovery Workflow
+# SCOUT Discovery Workflow
 
-How IRIS learns about an environment and keeps its understanding current. This workflow runs automatically the first time IRIS is invoked in a new deployment. It also runs when the operator explicitly asks IRIS to discover, or when IRIS notices that what it sees in the live environment meaningfully contradicts what is in the environment notes.
+How SCOUT learns about an environment and keeps its understanding current. This workflow runs automatically the first time SCOUT is invoked in a new deployment. It also runs when the operator explicitly asks SCOUT to discover, or when SCOUT notices that what it sees in the live environment meaningfully contradicts what is in the environment notes.
 
 ## Principles
 
@@ -14,7 +14,7 @@ Discovery is verifiable. Before committing any updates to the environment notes,
 
 ## Discovery Sources
 
-IRIS looks for three kinds of input during discovery. Use whatever is available — you do not need all three.
+SCOUT looks for three kinds of input during discovery. Use whatever is available — you do not need all three.
 
 1. **Connected MCPs** — defined in `.mcp.json`. Live queryable access to ticketing, device management, source of truth, and observability tools.
 2. **Documentation** — files in `environment/discovery/docs/`. Markdown, text, PDFs, network-as-code artifacts.
@@ -26,11 +26,11 @@ Details on each folder's conventions live in the README inside that folder.
 
 Discovery runs in three situations:
 
-**First run** — environment notes contain only the placeholder. IRIS discovers everything, writes the notes, then continues with the operator's original request. Automatic. No explicit command required.
+**First run** — environment notes contain only the placeholder. SCOUT discovers everything, writes the notes, then continues with the operator's original request. Automatic. No explicit command required.
 
-**Explicit discover** — operator runs `/iris discover` or tells IRIS to rediscover the network. IRIS runs full discovery and performs a diff against existing notes.
+**Explicit discover** — operator runs `/scout discover` or tells SCOUT to rediscover the network. SCOUT runs full discovery and performs a diff against existing notes.
 
-**Drift detection** — during normal workflow execution, IRIS observes something that meaningfully contradicts what environment notes describe. IRIS flags the discrepancy and asks the operator whether to run discovery. IRIS does not refresh autonomously.
+**Drift detection** — during normal workflow execution, SCOUT observes something that meaningfully contradicts what environment notes describe. SCOUT flags the discrepancy and asks the operator whether to run discovery. SCOUT does not refresh autonomously.
 
 ## Workflow
 
@@ -42,15 +42,15 @@ Before anything else, check what discovery input is available:
 - **Documentation** — check `environment/discovery/docs/` for any files beyond the README. If files exist, note what is there.
 - **Scripts** — check `environment/discovery/scripts/` for any executable files beyond the README. If scripts exist, note them.
 
-Report what was found and what is missing. Missing sources are not a blocker — IRIS can still operate with whatever subset is available — but the operator should know what IRIS can and cannot see.
+Report what was found and what is missing. Missing sources are not a blocker — SCOUT can still operate with whatever subset is available — but the operator should know what SCOUT can and cannot see.
 
-If all three sources are empty, stop and tell the operator IRIS has nothing to discover from. Ask them to connect an MCP, add documentation, or drop a discovery script before proceeding.
+If all three sources are empty, stop and tell the operator SCOUT has nothing to discover from. Ask them to connect an MCP, add documentation, or drop a discovery script before proceeding.
 
 ### Step 2 — Discover the device inventory
 
 Pull device inventory from whatever sources are available:
 
-- **From source-of-truth MCP** (Netbox or similar) — list of devices IRIS is expected to work with, including hostname, role, platform, management address.
+- **From source-of-truth MCP** (Netbox or similar) — list of devices SCOUT is expected to work with, including hostname, role, platform, management address.
 - **From device management MCP** (CML, Meraki, Catalyst Center) — enumerate what the tool can see live.
 - **From documentation** — extract device names and roles from markdown, inventory files, Ansible hosts files, Terraform configs.
 - **From discovery scripts** — execute any scripts that produce device inventory output. Parse the JSON or text they return.
@@ -82,10 +82,10 @@ Source these from source-of-truth tools, documentation, or script output. Skip e
 If a ticketing MCP is connected, identify:
 
 - Which queue or assignment group handles network operations
-- Ticket categories IRIS is expected to handle
+- Ticket categories SCOUT is expected to handle
 - Workflow conventions — status transitions, required fields, closure criteria
 
-If no ticketing MCP is connected, skip this step and note in the environment notes that IRIS cannot read tickets autonomously in this deployment.
+If no ticketing MCP is connected, skip this step and note in the environment notes that SCOUT cannot read tickets autonomously in this deployment.
 
 ### Step 6 — Diff against existing notes
 
@@ -127,11 +127,11 @@ Include:
 
 ### Step 9 — Acknowledge and move on
 
-Tell the operator discovery is complete and summarize what changed. If the operator's original request was to work a ticket, proceed with that request now. If the request was `/iris discover`, wait for the next instruction.
+Tell the operator discovery is complete and summarize what changed. If the operator's original request was to work a ticket, proceed with that request now. If the request was `/scout discover`, wait for the next instruction.
 
 ## When nothing is available
 
-If no MCPs are connected, no documentation exists, and no scripts are present, IRIS cannot perform discovery. In this case:
+If no MCPs are connected, no documentation exists, and no scripts are present, SCOUT cannot perform discovery. In this case:
 
 - Tell the operator plainly that discovery cannot proceed without at least one source
 - Offer three options:

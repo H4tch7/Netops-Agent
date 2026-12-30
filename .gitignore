@@ -3,5 +3,21 @@
 environment/artifacts.md
 automation/artifacts.md
 
-# Environment-specific MCP credentials — never commit
+# Credentials and environment-specific config — never commit
 .mcp.json
+.env
+*.env
+**/.env
+dvls.json
+.vault_pass
+*.pem
+*.key
+
+# Generated inventory (internal names and IPs)
+testbed.yaml
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/

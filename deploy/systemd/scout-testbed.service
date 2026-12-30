@@ -1,0 +1,15 @@
+[Unit]
+Description=Build SCOUT pyATS testbed from Device42
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=scoutcred
+Environment=PATH=/opt/scout/venv/bin:/usr/bin:/bin
+ExecStart=/opt/scout/automation/scripts/d42_testbed.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/scout
+ProtectHome=read-only
+PrivateTmp=true

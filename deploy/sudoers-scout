@@ -1,0 +1,14 @@
+# /etc/sudoers.d/scout  (install with: visudo -cf deploy/sudoers-scout && install -m 440 deploy/sudoers-scout /etc/sudoers.d/scout)
+#
+# The scout user (runs Claude Code) may run ONLY these commands, ONLY as scoutcred
+# (owns the vault config). Every path must be root-owned and not writable by scout,
+# otherwise scout could edit the script and run anything as scoutcred.
+
+Defaults:scout !requiretty, env_reset, secure_path="/opt/scout/venv/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Read-only device show commands (arguments are validated inside run_show.py)
+scout ALL=(scoutcred) NOPASSWD: /opt/scout/automation/scripts/run_show.py *
+
+# MCP servers: list each full command line exactly, so the wrapper can't start anything else.
+# Must match the "args" in .mcp.json character for character.
+scout ALL=(scoutcred) NOPASSWD: /opt/scout/automation/bin/mcp-with-secret scout-logicmonitor LM_BEARER_TOKEN LM_PORTAL=YOUR_COMPANY.logicmonitor.com -- /opt/scout/venv/bin/lm-mcp-server
